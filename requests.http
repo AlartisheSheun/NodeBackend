@@ -1,0 +1,187 @@
+@baseUrl = http://localhost:3000/api
+@authToken = your_auth_token_here
+
+### Variables for testing
+@projectId = your_project_id_here
+@bidId = your_bid_id_here
+@milestoneId = your_milestone_id_here
+
+###
+# @name register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.com",
+    "password": "password123",
+    "role": "contractor"
+}
+
+###
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "john.doe@example.com",
+    "password": "password123"
+}
+
+### Get User Profile
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{authToken}}
+
+### Logout Current Session
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{authToken}}
+
+### Logout All Sessions
+POST {{baseUrl}}/auth/logout-all
+Authorization: Bearer {{authToken}}
+
+### Refresh Token
+POST {{baseUrl}}/auth/refresh-token
+Content-Type: application/json
+
+{
+    "refreshToken": "your_refresh_token_here"
+}
+
+# Project Management Endpoints
+### Create New Project
+POST {{baseUrl}}/projects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "title": "Home Renovation",
+    "description": "Complete home renovation including kitchen and bathrooms",
+    "location": "123 Main Street, City"
+}
+
+### Get All Projects
+GET {{baseUrl}}/projects
+Authorization: Bearer {{authToken}}
+
+### Get Single Project
+GET {{baseUrl}}/projects/{{projectId}}
+Authorization: Bearer {{authToken}}
+
+### Update Project
+PUT {{baseUrl}}/projects/{{projectId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "title": "Updated Home Renovation",
+    "description": "Updated renovation plan with additional rooms",
+    "location": "123 Main Street, City",
+    "isCompleted": false
+}
+
+### Delete Project
+DELETE {{baseUrl}}/projects/{{projectId}}
+Authorization: Bearer {{authToken}}
+
+# Bid Management Endpoints
+### Create Bid
+POST {{baseUrl}}/bids
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "projectId": "{{projectId}}",
+    "price": 25000.00,
+    "estimatedDuration": 30
+}
+
+### Get All Bids for a Project
+GET {{baseUrl}}/bids/project/{{projectId}}
+Authorization: Bearer {{authToken}}
+
+### Get Single Bid
+GET {{baseUrl}}/bids/{{bidId}}
+Authorization: Bearer {{authToken}}
+
+### Accept Bid
+PUT {{baseUrl}}/bids/{{bidId}}/accept
+Authorization: Bearer {{authToken}}
+
+### Delete Bid
+DELETE {{baseUrl}}/bids/{{bidId}}
+Authorization: Bearer {{authToken}}
+
+# Milestone Management Endpoints
+### Create Milestone
+POST {{baseUrl}}/milestones
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "projectId": "{{projectId}}",
+    "title": "Foundation Work",
+    "description": "Complete the foundation laying work"
+}
+
+### Get All Milestones for a Project
+GET {{baseUrl}}/milestones/project/{{projectId}}
+Authorization: Bearer {{authToken}}
+
+### Get Single Milestone
+GET {{baseUrl}}/milestones/{{milestoneId}}
+Authorization: Bearer {{authToken}}
+
+### Update Milestone
+PUT {{baseUrl}}/milestones/{{milestoneId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "title": "Updated Foundation Work",
+    "description": "Updated foundation work description",
+    "isCompleted": true
+}
+
+### Delete Milestone
+DELETE {{baseUrl}}/milestones/{{milestoneId}}
+Authorization: Bearer {{authToken}}
+
+# Test Data Examples
+
+### Register a Homeowner
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "jane.smith@example.com",
+    "password": "password123",
+    "role": "homeowner"
+}
+
+### Register a Project Manager
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "Mike",
+    "lastName": "Johnson",
+    "email": "mike.johnson@example.com",
+    "password": "password123",
+    "role": "project_manager"
+}
+
+### Register a Contractor
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "firstName": "Bob",
+    "lastName": "Builder",
+    "email": "bob.builder@example.com",
+    "password": "password123",
+    "role": "contractor"
+}
